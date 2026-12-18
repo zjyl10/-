@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 环境变量与密钥
+.env
+.streamlit/secrets.toml
+
+# 数据与模型权重（体积大，不入库；获取方式见 README）
+data/*
+!data/README.md
+!data/splits/
+models/*.pt
+models/*.pth
+models/*.onnx
+
+# 训练中间产物
+runs/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 个人工具配置与内部工作文档（对外发布仓库不提交）
+.claude/
+人工智能导论大作业_自主选题说明.md
+智能垃圾分类_分工方案.md

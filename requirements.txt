@@ -1,0 +1,12 @@
+# 智能垃圾分类 · 环境依赖（Python 3.14）
+# 安装（Windows + NVIDIA GPU，CUDA 12.8 版 PyTorch）：
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+# 纯 CPU 环境去掉 --extra-index-url 即可；国内可在命令后加 -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+torch==2.11.0
+torchvision==0.26.0
+pillow==13.0.0
+numpy==2.5.5
+scikit-learn==1.10.0
+matplotlib==3.11.2
+seaborn==0.13.2
