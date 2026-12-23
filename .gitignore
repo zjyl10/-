@@ -14,6 +14,7 @@ data/*
 !data/README.md
 !data/splits/
 models/*.pt
+!models/best_model.pt
 models/*.pth
 models/*.onnx
 

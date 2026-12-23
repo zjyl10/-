@@ -26,7 +26,7 @@
 ├── backend/                   # 推理接口（前端调用）
 │   ├── predict.py             # predict(image) -> dict
 │   └── class_map.json         # 类别 → 中文名 / 垃圾大类 / 投放提示
-├── models/                    # 模型权重（本地生成，不入库）
+├── models/                    # 模型权重（仅 best_model.pt 入库，其余本地生成）
 ├── results/                   # 实验结果（comparison.csv、混淆矩阵、训练日志等）
 ├── app/                       # 前端界面（app.py）
 └── demo/                      # 演示截图 / 视频
@@ -104,10 +104,8 @@ streamlit run app/app.py
 
 ## 模型权重获取方式
 
-模型权重（`models/*.pt`）体积较大，不随仓库提交：
-
-- **获取方式**：按上面「训练方式」重新训练即可复现（数据集 + `prepare_data.py` 固定 seed=42 + 同样命令，约 1.5 小时/3 组，RTX 5070）；
-- 或向组员索要 `models/best_model.pt`（约 9 MB）。
+- **最优模型权重 `models/best_model.pt`（约 9 MB，MobileNetV2）已随仓库提交**：克隆仓库后即可直接运行推理（`from backend.predict import predict`），无需重新训练。
+- 其余权重（`models/cnn_best.pt`、`models/mobilenet_v2_best.pt`、`models/resnet18_best.pt`）体积较大，不随仓库提交；可按上面「训练方式」重新训练复现（数据集 + `prepare_data.py` 固定 seed=42 + 同样命令，RTX 5070 约 1.5 小时跑完 3 组）。
 
 ## 数据来源与许可
 
