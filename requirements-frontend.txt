@@ -1,0 +1,3 @@
+# 前端独立依赖；后端依赖仍由 requirements.txt 管理
+-r requirements.txt
+streamlit>=1.35.0
