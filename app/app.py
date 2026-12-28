@@ -20,6 +20,13 @@ CLASS_MAP_PATH = ROOT / "backend" / "class_map.json"
 with CLASS_MAP_PATH.open("r", encoding="utf-8") as f:
     CLASS_MAP = json.load(f)
 
+
+@st.cache_resource(show_spinner=False)
+def _warmup_model():
+    """复用后端模型预热接口，避免重复初始化模型。"""
+    warmup()
+    return True
+
 st.set_page_config(
     page_title="智能垃圾分类助手",
     page_icon="♻",
