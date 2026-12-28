@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from backend.predict import predict  # noqa: E402
+from backend.predict import predict, warmup  # noqa: E402
 
 CLASS_MAP_PATH = ROOT / "backend" / "class_map.json"
 with CLASS_MAP_PATH.open("r", encoding="utf-8") as f:
@@ -110,7 +110,7 @@ for item in CLASS_MAP.values():
     grouped.setdefault(category, []).append(item.get("name", "未命名"))
 
 st.markdown('<div class="section-kicker">01 / CLASSIFICATION GUIDE</div><div class="section-title">识别范围与分类体系</div>', unsafe_allow_html=True)
-st.caption("模型当前包含 10 个物品识别标签，并映射到以下 4 大垃圾类别。")
+st.caption(f"当前模型类别映射包含 {len(CLASS_MAP)} 个物品识别标签，归入以下 4 大垃圾类别；实际预测类别以模型权重中的类别列表为准。")
 cols = st.columns(4, gap="medium")
 for col, category in zip(cols, category_order):
     labels = grouped.get(category, [])
@@ -148,7 +148,7 @@ with left:
 if run and preview is not None:
     with st.spinner("正在分析图片…"):
         try:
-            st.session_state["prediction_result"] = predict(preview)
+            _warmup_model()\n            st.session_state["prediction_result"] = predict(preview)
             st.session_state["prediction_error"] = None
         except Exception as exc:
             st.session_state["prediction_result"] = None
