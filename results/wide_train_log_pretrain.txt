@@ -1,0 +1,13 @@
+tianchi pretrain: train=13212 val=1471
+[pretrain tianchi] epoch 01/10 train_loss=0.3614 train_acc=0.8684 val_acc=0.9164
+[pretrain tianchi] epoch 02/10 train_loss=0.2060 train_acc=0.9257 val_acc=0.9334
+[pretrain tianchi] epoch 03/10 train_loss=0.1573 train_acc=0.9445 val_acc=0.9388
+[pretrain tianchi] epoch 04/10 train_loss=0.1103 train_acc=0.9603 val_acc=0.9225
+[pretrain tianchi] epoch 05/10 train_loss=0.0830 train_acc=0.9699 val_acc=0.9300
+[pretrain tianchi] epoch 06/10 train_loss=0.0596 train_acc=0.9790 val_acc=0.9341
+[pretrain tianchi] epoch 07/10 train_loss=0.0412 train_acc=0.9874 val_acc=0.9388
+[pretrain tianchi] epoch 08/10 train_loss=0.0358 train_acc=0.9881 val_acc=0.9429
+[pretrain tianchi] epoch 09/10 train_loss=0.0250 train_acc=0.9928 val_acc=0.9456
+[pretrain tianchi] epoch 10/10 train_loss=0.0237 train_acc=0.9940 val_acc=0.9470
+pretrain done, best val_acc 0.946974847042828
+EXIT=0

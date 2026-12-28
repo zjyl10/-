@@ -22,7 +22,9 @@ CLASSES = [
     "paper",
     "plastic",
     "shoes",
+    "textile",
     "trash",
+    "vegetation",
 ]
 IMG_SIZE = 224
 IMAGENET_MEAN = [0.485, 0.456, 0.406]

@@ -1,0 +1,8 @@
+name,arch,epochs,lr,params_M,val_acc,wgmd_test_acc,wgmd_test_f1,tianchi_val_agree,agree_other,agree_kitchen,agree_recyclable,agree_hazardous
+baseline_cnn,cnn,30,0.001,0.39,0.7701,0.7855,0.7473,0.5952,0.0561,0.5501,0.7881,0.1792
+baseline_mobilenet_v2,mobilenet_v2,30,0.0001,2.24,0.9606,0.9585,0.9488,0.6631,0.1442,0.7266,0.8053,0.5318
+baseline_resnet18,resnet18,30,0.0001,11.18,0.9562,0.9612,0.9525,0.636,0.1402,0.7758,0.7487,0.5723
+wide_mobilenet_v2,mobilenet_v2,30,0.0001,2.24,0.9575,0.9541,0.9446,0.612,0.215,0.7043,0.7066,0.5665
+wide_pretrained_mobilenet_v2,mobilenet_v2,30,0.0001,2.24,0.9552,0.9541,0.9413,0.6387,0.2644,0.725,0.7288,0.5838
+wide_resnet18,resnet18,30,0.0001,11.18,0.9521,0.951,0.9409,0.6142,0.2657,0.7583,0.6852,0.526
+wide_efficientnet_v2_s,efficientnet_v2_s,30,0.0001,20.19,0.971,0.9716,0.9654,0.6466,0.3551,0.8013,0.6932,0.6416

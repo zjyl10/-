@@ -1,0 +1,71 @@
+
+=== pool_efficientnet_v2_s (arch=efficientnet_v2_s, epochs=30, lr=0.0001) ===
+[efficientnet_v2_s] epoch 01/30 train_loss=0.5257 train_acc=0.8454 val_loss=0.2508 val_acc=0.9202 *
+[efficientnet_v2_s] epoch 02/30 train_loss=0.1865 train_acc=0.9419 val_loss=0.1965 val_acc=0.9355 *
+[efficientnet_v2_s] epoch 03/30 train_loss=0.1199 train_acc=0.9603 val_loss=0.1949 val_acc=0.9399 *
+[efficientnet_v2_s] epoch 04/30 train_loss=0.0834 train_acc=0.9727 val_loss=0.1972 val_acc=0.9389
+[efficientnet_v2_s] epoch 05/30 train_loss=0.0644 train_acc=0.9786 val_loss=0.1808 val_acc=0.9442 *
+[efficientnet_v2_s] epoch 06/30 train_loss=0.0522 train_acc=0.9834 val_loss=0.1796 val_acc=0.9505 *
+[efficientnet_v2_s] epoch 07/30 train_loss=0.0438 train_acc=0.9852 val_loss=0.2001 val_acc=0.9485
+[efficientnet_v2_s] epoch 08/30 train_loss=0.0420 train_acc=0.9871 val_loss=0.1910 val_acc=0.9495
+[efficientnet_v2_s] epoch 09/30 train_loss=0.0319 train_acc=0.9909 val_loss=0.2011 val_acc=0.9529 *
+[efficientnet_v2_s] epoch 10/30 train_loss=0.0272 train_acc=0.9921 val_loss=0.1848 val_acc=0.9557 *
+[efficientnet_v2_s] epoch 11/30 train_loss=0.0237 train_acc=0.9924 val_loss=0.2082 val_acc=0.9500
+[efficientnet_v2_s] epoch 12/30 train_loss=0.0207 train_acc=0.9934 val_loss=0.1963 val_acc=0.9557
+[efficientnet_v2_s] epoch 13/30 train_loss=0.0240 train_acc=0.9923 val_loss=0.1971 val_acc=0.9500
+[efficientnet_v2_s] epoch 14/30 train_loss=0.0188 train_acc=0.9940 val_loss=0.1998 val_acc=0.9524
+[efficientnet_v2_s] epoch 15/30 train_loss=0.0152 train_acc=0.9950 val_loss=0.1886 val_acc=0.9562 *
+[efficientnet_v2_s] epoch 16/30 train_loss=0.0119 train_acc=0.9959 val_loss=0.1839 val_acc=0.9567 *
+[efficientnet_v2_s] epoch 17/30 train_loss=0.0080 train_acc=0.9974 val_loss=0.1784 val_acc=0.9634 *
+[efficientnet_v2_s] epoch 18/30 train_loss=0.0101 train_acc=0.9967 val_loss=0.2026 val_acc=0.9543
+[efficientnet_v2_s] epoch 19/30 train_loss=0.0092 train_acc=0.9974 val_loss=0.1912 val_acc=0.9625
+[efficientnet_v2_s] epoch 20/30 train_loss=0.0067 train_acc=0.9979 val_loss=0.2068 val_acc=0.9615
+[efficientnet_v2_s] epoch 21/30 train_loss=0.0049 train_acc=0.9986 val_loss=0.1930 val_acc=0.9596
+[efficientnet_v2_s] epoch 22/30 train_loss=0.0046 train_acc=0.9983 val_loss=0.1912 val_acc=0.9625
+[efficientnet_v2_s] epoch 23/30 train_loss=0.0031 train_acc=0.9992 val_loss=0.1981 val_acc=0.9620
+[efficientnet_v2_s] epoch 24/30 train_loss=0.0033 train_acc=0.9992 val_loss=0.2044 val_acc=0.9625
+[efficientnet_v2_s] epoch 25/30 train_loss=0.0031 train_acc=0.9988 val_loss=0.2030 val_acc=0.9625
+[efficientnet_v2_s] epoch 26/30 train_loss=0.0020 train_acc=0.9994 val_loss=0.2032 val_acc=0.9591
+[efficientnet_v2_s] epoch 27/30 train_loss=0.0028 train_acc=0.9992 val_loss=0.2062 val_acc=0.9615
+[efficientnet_v2_s] epoch 28/30 train_loss=0.0028 train_acc=0.9992 val_loss=0.2024 val_acc=0.9634
+[efficientnet_v2_s] epoch 29/30 train_loss=0.0020 train_acc=0.9996 val_loss=0.1949 val_acc=0.9630
+[efficientnet_v2_s] epoch 30/30 train_loss=0.0026 train_acc=0.9993 val_loss=0.2062 val_acc=0.9634
+
+=== pool_mobilenet_v2 (arch=mobilenet_v2, epochs=30, lr=0.0001) ===
+[mobilenet_v2] epoch 01/30 train_loss=0.6048 train_acc=0.8045 val_loss=0.3652 val_acc=0.8846 *
+[mobilenet_v2] epoch 02/30 train_loss=0.3198 train_acc=0.8921 val_loss=0.3312 val_acc=0.8927 *
+[mobilenet_v2] epoch 03/30 train_loss=0.2429 train_acc=0.9192 val_loss=0.3364 val_acc=0.8956 *
+[mobilenet_v2] epoch 04/30 train_loss=0.1980 train_acc=0.9348 val_loss=0.2932 val_acc=0.9081 *
+[mobilenet_v2] epoch 05/30 train_loss=0.1644 train_acc=0.9439 val_loss=0.2533 val_acc=0.9192 *
+[mobilenet_v2] epoch 06/30 train_loss=0.1359 train_acc=0.9544 val_loss=0.2574 val_acc=0.9177
+[mobilenet_v2] epoch 07/30 train_loss=0.1182 train_acc=0.9606 val_loss=0.2753 val_acc=0.9202 *
+[mobilenet_v2] epoch 08/30 train_loss=0.1007 train_acc=0.9666 val_loss=0.2962 val_acc=0.9192
+[mobilenet_v2] epoch 09/30 train_loss=0.0882 train_acc=0.9686 val_loss=0.2869 val_acc=0.9202
+[mobilenet_v2] epoch 10/30 train_loss=0.0725 train_acc=0.9762 val_loss=0.2806 val_acc=0.9240 *
+[mobilenet_v2] epoch 11/30 train_loss=0.0650 train_acc=0.9773 val_loss=0.2830 val_acc=0.9250 *
+[mobilenet_v2] epoch 12/30 train_loss=0.0508 train_acc=0.9831 val_loss=0.2750 val_acc=0.9317 *
+[mobilenet_v2] epoch 13/30 train_loss=0.0531 train_acc=0.9826 val_loss=0.2676 val_acc=0.9288
+[mobilenet_v2] epoch 14/30 train_loss=0.0434 train_acc=0.9862 val_loss=0.2958 val_acc=0.9283
+[mobilenet_v2] epoch 15/30 train_loss=0.0353 train_acc=0.9884 val_loss=0.2841 val_acc=0.9380 *
+[mobilenet_v2] epoch 16/30 train_loss=0.0344 train_acc=0.9891 val_loss=0.2766 val_acc=0.9312
+[mobilenet_v2] epoch 17/30 train_loss=0.0271 train_acc=0.9913 val_loss=0.2806 val_acc=0.9336
+[mobilenet_v2] epoch 18/30 train_loss=0.0224 train_acc=0.9932 val_loss=0.2847 val_acc=0.9322
+[mobilenet_v2] epoch 19/30 train_loss=0.0189 train_acc=0.9942 val_loss=0.2850 val_acc=0.9389 *
+[mobilenet_v2] epoch 20/30 train_loss=0.0179 train_acc=0.9948 val_loss=0.2810 val_acc=0.9341
+[mobilenet_v2] epoch 21/30 train_loss=0.0162 train_acc=0.9949 val_loss=0.2690 val_acc=0.9399 *
+[mobilenet_v2] epoch 22/30 train_loss=0.0128 train_acc=0.9964 val_loss=0.2813 val_acc=0.9375
+[mobilenet_v2] epoch 23/30 train_loss=0.0098 train_acc=0.9968 val_loss=0.2706 val_acc=0.9428 *
+[mobilenet_v2] epoch 24/30 train_loss=0.0090 train_acc=0.9974 val_loss=0.2865 val_acc=0.9408
+[mobilenet_v2] epoch 25/30 train_loss=0.0093 train_acc=0.9974 val_loss=0.2691 val_acc=0.9423
+[mobilenet_v2] epoch 26/30 train_loss=0.0064 train_acc=0.9984 val_loss=0.2788 val_acc=0.9423
+[mobilenet_v2] epoch 27/30 train_loss=0.0065 train_acc=0.9983 val_loss=0.2752 val_acc=0.9437 *
+[mobilenet_v2] epoch 28/30 train_loss=0.0065 train_acc=0.9979 val_loss=0.2790 val_acc=0.9428
+[mobilenet_v2] epoch 29/30 train_loss=0.0058 train_acc=0.9984 val_loss=0.2652 val_acc=0.9432
+[mobilenet_v2] epoch 30/30 train_loss=0.0058 train_acc=0.9986 val_loss=0.2681 val_acc=0.9452 *
+TRAIN_EXIT=0
+{"name": "pool_efficientnet_v2_s", "arch": "efficientnet_v2_s", "epochs": 30, "lr": 0.0001, "params_M": 20.19, "val_acc": 0.9634, "holdout_acc": 0.951, "holdout_f1_macro": 0.9509, "acc_dmedhi": 0.7636, "acc_indu22": 0.9167, "acc_qween": 1.0, "acc_realwaste": 0.9458, "acc_wgmd": 0.957}
+D:\Study\AI-Intro\上机实验\Project\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+{"name": "pool_mobilenet_v2", "arch": "mobilenet_v2", "epochs": 30, "lr": 0.0001, "params_M": 2.24, "val_acc": 0.9452, "holdout_acc": 0.9371, "holdout_f1_macro": 0.932, "acc_dmedhi": 0.6727, "acc_indu22": 0.9167, "acc_qween": 1.0, "acc_realwaste": 0.9284, "acc_wgmd": 0.9459}
+written results/pool_comparison.csv
+EVAL_EXIT=0

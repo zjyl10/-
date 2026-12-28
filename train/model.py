@@ -43,4 +43,9 @@ def build_model(arch: str, num_classes: int, pretrained: bool = True) -> nn.Modu
         model = models.resnet18(weights=weights)
         model.fc = nn.Linear(model.fc.in_features, num_classes)
         return model
+    if arch == "efficientnet_v2_s":
+        weights = models.EfficientNet_V2_S_Weights.IMAGENET1K_V1 if pretrained else None
+        model = models.efficientnet_v2_s(weights=weights)
+        model.classifier[1] = nn.Linear(model.classifier[1].in_features, num_classes)
+        return model
     raise ValueError(f"未知模型结构: {arch}")

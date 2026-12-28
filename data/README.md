@@ -1,5 +1,7 @@
 # 数据集说明
 
+> **注（2026-12-28）**：当前训练使用"统一池"（6 个来源汇总，**12 类** = 下列 10 类 + `textile` 织物垃圾、`vegetation` 绿化垃圾），构建脚本 `train/prepare_pool.py`、划分 `data/pool/splits/`、统计 `results/pool_data_summary.json`；详见根目录 README。本文件描述其中的主数据集 WGMD（早期 10 类阶段）。
+
 ## 来源与许可
 
 - **数据集**：Garbage Classification Dataset（又称 Waste Garbage Management Dataset）

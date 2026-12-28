@@ -1,9 +1,9 @@
 # 智能垃圾分类助手（人工智能导论大作业）
 
-上传一张生活物品照片，模型识别**物品类别**（10 类），再查表给出**垃圾大类**（可回收物 / 厨余垃圾 / 有害垃圾 / 其他垃圾）与**投放提示**。
+上传一张生活物品照片，模型识别 **物品类别（12 类）**，再查表给出 **垃圾大类**（可回收物 / 厨余垃圾 / 有害垃圾 / 其他垃圾）与 **投放提示**。
 
-- 数据集：[Waste Garbage Management Dataset](https://huggingface.co/datasets/steveharianto/waste-garbage-management-dataset)（10 类，19,762 张，MIT）
-- 对比模型：轻量 CNN（从零训练） / MobileNetV2（ImageNet 预训练微调） / ResNet18（ImageNet 预训练微调）
+- 数据：6 个公开来源汇总成统一池（去重后 23,056 张，12 类）；每个来源×类别分层抽 10% 作 holdout（2,307 张，**不参与训练**）
+- 最优模型：**EfficientNetV2-S**（20.19 M 参数），holdout Acc **95.10%**，macro-F1 0.9509 → `models/best_model.pt`
 - 前端：Streamlit 界面（`app/app.py`，由前端同学负责）
 
 ## 目录结构
@@ -13,22 +13,24 @@
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── README.md              # 数据来源、许可、类别定义、划分方式
-│   └── splits/                # train / val / test 划分清单（seed=42，可复现）
-├── train/                     # 训练与评估
-│   ├── prepare_data.py        # 校验、去重、分层划分
-│   ├── dataset.py             # 数据加载与增强
-│   ├── model.py               # SmallCNN / MobileNetV2 / ResNet18
+│   ├── README.md              # 主数据集（WGMD）来源、许可、类别定义
+│   ├── pool/splits/           # 统一池 12 类划分：train(18670) / val(2079) / holdout(2307)
+│   └── splits/                # 早期 WGMD-only 10 类划分（旧对比实验用）
+├── train/
+│   ├── prepare_pool.py        # 统一池：6 来源汇总 → 去重 → 分层划分
+│   ├── run_pool_experiment.py # 池上训练（EfficientNetV2-S / MobileNetV2）+ holdout 评估
+│   ├── prepare_wide.py / run_wide_experiment.py   # 中期扩数据实验（保留）
+│   ├── prepare_data.py        # 早期 WGMD 10 类划分
+│   ├── dataset.py             # 数据加载与增强（CLASSES = 12 类）
+│   ├── model.py               # SmallCNN / MobileNetV2 / ResNet18 / EfficientNetV2-S
 │   ├── engine.py              # 训练循环、验证、保存最优权重
-│   ├── train_cnn.py           # 第 1 组：轻量 CNN 从零训练
-│   ├── train_transfer.py      # 第 2、3 组：迁移学习微调（--arch mobilenet_v2|resnet18）
-│   └── evaluate.py            # 测试集评估 → comparison.csv / 混淆矩阵 / best_model.pt
+│   ├── train_cnn.py / train_transfer.py / evaluate.py   # 早期 10 类三组对比
 ├── backend/                   # 推理接口（前端调用）
 │   ├── predict.py             # predict(image) -> dict
-│   └── class_map.json         # 类别 → 中文名 / 垃圾大类 / 投放提示
-├── models/                    # 模型权重（仅 best_model.pt 入库，其余本地生成）
-├── results/                   # 实验结果（comparison.csv、混淆矩阵、训练日志等）
-├── app/                       # 前端界面（app.py）
+│   └── class_map.json         # 12 类 → 中文名 / 垃圾大类 / 投放提示
+├── models/                    # 模型权重（仅 best_model.pt 入库）
+├── results/                   # 实验结果（pool_*、wide_*、comparison.csv 等）
+├── app/                       # 前端界面
 └── demo/                      # 演示截图 / 视频
 ```
 
@@ -40,46 +42,62 @@ Python 3.14（3.10+ 均可），PyTorch 2.11（CUDA 12.8 版）。
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
 ```
 
-- 无 NVIDIA GPU 时去掉 `--extra-index-url` 即可（CPU 版，训练会慢很多，但能跑）；
+- 无 NVIDIA GPU 时去掉 `--extra-index-url` 即可（CPU 版能跑，训练慢很多）；
 - 国内下载慢可在命令后加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`；
-- 首次运行 `train_transfer.py` 会自动下载 ImageNet 预训练权重（约 60 MB）。
+- 首次训练会自动下载 ImageNet 预训练权重（torchvision）。
 
 ## 数据准备
 
-1. 从 <https://huggingface.co/datasets/steveharianto/waste-garbage-management-dataset> 下载 10 个类别目录，放到 `data/waste-garbage-management/<类别>/`（也可用镜像 `hf-mirror.com`）；类别与张数见 [`data/README.md`](data/README.md)。
-2. 生成划分清单（fixed seed，与仓库里的 `data/splits/` 完全一致）：
+统一池由 6 个公开来源汇总而成（详见 `train/prepare_pool.py` 顶部注释的目录约定）：
+
+| 来源 | 原始张数 | 许可 | 备注 |
+| --- | ---: | --- | --- |
+| Waste Garbage Management Dataset（HF，主数据） | 19,762 | MIT | 10 类 |
+| RealWaste（UCI） | 4,752 | CC BY 4.0 | 9 类；新增 textile、vegetation 两类 |
+| dmedhi/garbage-image-classification-detection（HF） | 3,491 | CC BY 4.0 | Roboflow 实拍 |
+| indu22/Waste_classification（HF） | 1,000 | 未标注 | 10 类小集 |
+| TrashNet（HF / GitHub） | 2,527 | MIT | 6 类 |
+| Qween0fPandora/Garbage_Classification_Original_Dataset（HF） | 11,097 | 未标注 | 5 类 |
+
+汇总 42,629 张 → MD5 去重 28,449 → dHash 近重复去重 23,056 → 每个（来源×类别）分层：**holdout 10% → val 10% → train**。
 
 ```bash
-python train/prepare_data.py
+python train/prepare_pool.py     # → data/pool/splits/{train,val,holdout}.csv（种子固定可复现）
 ```
 
-类别（10 类）→ 垃圾大类映射：battery（电池）→ 有害垃圾；biological（厨余垃圾）→ 厨余垃圾；cardboard（纸板）、clothes（旧衣物）、glass（玻璃）、metal（金属）、paper（纸张）、plastic（塑料）、shoes（鞋）→ 可回收物；trash（其他垃圾）→ 其他垃圾。覆盖四大垃圾大类。
+**12 类 → 4 大类**（见 `backend/class_map.json`）：
 
-## 训练方式
+| 垃圾大类 | 物品类别 |
+| --- | --- |
+| 可回收物 | cardboard 纸板、clothes 旧衣物、glass 玻璃、metal 金属、paper 纸张、plastic 塑料、shoes 鞋、**textile 织物垃圾** |
+| 厨余垃圾 | biological 厨余垃圾、**vegetation 绿化垃圾** |
+| 有害垃圾 | battery 电池 |
+| 其他垃圾 | trash 其他垃圾 |
 
-三组实验使用**同一数据划分、同一增强、同一随机种子（42）、同样的 epoch 预算（30）、batch size 32、AdamW（wd=1e-4）+ 余弦退火**；学习率按模型类型设定：从零训练 1e-3，预训练微调 1e-4。
+## 训练与评估
+
+池上训练（同口径：30 epochs、batch 32、AdamW wd=1e-4 + 余弦退火、seed 42、lr 1e-4）：
 
 ```bash
-python train/train_cnn.py                                   # 第 1 组：轻量 CNN，30 epochs
-python train/train_transfer.py --arch mobilenet_v2          # 第 2 组：MobileNetV2 微调，30 epochs
-python train/train_transfer.py --arch resnet18              # 第 3 组：ResNet18 微调，30 epochs
-python train/evaluate.py                                    # 测试集评估 + 选最优 + 画混淆矩阵
+python train/run_pool_experiment.py train    # pool_efficientnet_v2_s + pool_mobilenet_v2
+python train/run_pool_experiment.py eval     # holdout 评估 → results/pool_comparison.csv
 ```
 
-输出：`models/{cnn,mobilenet_v2,resnet18}_best.pt`、`models/best_model.pt`（按验证集准确率选出的最优权重）、`results/comparison.csv`、`results/confusion_matrix*.png`、`results/per_class_metrics.csv`、`results/history_*.csv`、`results/train_log_*.txt`。
+早期 10 类三组对比（`train_cnn.py` / `train_transfer.py` / `evaluate.py`）和扩数据教训实验（`run_wide_experiment.py`）的脚本与结果也保留在仓库中（`results/comparison.csv`、`results/wide_comparison.csv`、`results/wide_summary.md`）。
 
-## 实验结果（测试集 2961 张）
+## 实验结果（统一池 holdout，2,307 张，未参与训练）
 
-| 模型 | 验证集 Acc | 测试集 Acc | Precision (macro) | Recall (macro) | F1 (macro) | 参数量 | 单张推理耗时 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| cnn（轻量 CNN 从零） | 0.7701 | 0.7855 | 0.7464 | 0.7526 | 0.7473 | 0.39 M | 1.52 ms |
-| mobilenet_v2（微调） | **0.9606** | 0.9585 | 0.9470 | 0.9507 | 0.9488 | 2.24 M | 5.56 ms |
-| resnet18（微调） | 0.9562 | **0.9612** | **0.9518** | **0.9535** | **0.9525** | 11.18 M | 3.58 ms |
+| 模型 | val Acc | **holdout Acc** | holdout macro-F1 |
+| --- | ---: | ---: | ---: |
+| **pool_efficientnet_v2_s**（最优） | 0.9634 | **0.9510** | 0.9509 |
+| pool_mobilenet_v2 | 0.9452 | 0.9371 | 0.9320 |
 
-- 最优模型按**验证集**准确率选出：**mobilenet_v2**（`models/best_model.pt`）；
-- 「验证集 Acc」是训练过程中验证集的最优值（保存的是对应 epoch 的权重，不是最后一轮）；
-- 完整表格见 [`results/comparison.csv`](results/comparison.csv)，各类别指标见 [`results/per_class_metrics.csv`](results/per_class_metrics.csv)，混淆矩阵见 `results/confusion_matrix.png`；
-- 推理耗时口径：`evaluate.py` 为 batch=1 纯前向（跨类别等距抽 100 张测试图平均，含 GPU 同步，RTX 5070 Laptop）；`predict()` 返回的 `time_ms` 含预处理，两者不可直接比较。
+按来源（EfficientNetV2-S）：wgmd 0.9570（1,719）· realwaste 0.9458（461）· qween 1.0000（60）· indu22 0.9167（12）· dmedhi 0.7636（55，实拍场景最难）
+
+每类 F1（EfficientNetV2-S）：clothes 0.987 · textile 0.984 · battery 0.980 · vegetation 0.977 · shoes 0.971 · biological 0.968 · glass 0.955 · paper 0.935 · cardboard 0.934 · metal 0.929 · plastic 0.918 · trash 0.875
+
+- 完整表格：`results/pool_comparison.csv`；每类指标：`results/pool_per_class_metrics.csv`；数据统计：`results/pool_data_summary.json`
+- 早期 10 类 WGMD 测试集（2,961 张）上：cnn 0.7855 / mobilenet_v2 0.9585 / resnet18 0.9612（`results/comparison.csv`）；扩数据实验见 `results/wide_comparison.csv`
 
 ## 运行方式
 
@@ -100,18 +118,21 @@ streamlit run app/app.py
 }
 ```
 
-也可直接本地验证：`python -c "from backend.predict import predict; print(predict('某张图片.jpg'))"`。
+本地验证：`python -c "from backend.predict import predict; print(predict('某张图片.jpg'))"`。
 
 ## 模型权重获取方式
 
-- **最优模型权重 `models/best_model.pt`（约 9 MB，MobileNetV2）已随仓库提交**：克隆仓库后即可直接运行推理（`from backend.predict import predict`），无需重新训练。
-- 其余权重（`models/cnn_best.pt`、`models/mobilenet_v2_best.pt`、`models/resnet18_best.pt`）体积较大，不随仓库提交；可按上面「训练方式」重新训练复现（数据集 + `prepare_data.py` 固定 seed=42 + 同样命令，RTX 5070 约 1.5 小时跑完 3 组）。
+- **最优模型权重 `models/best_model.pt`（约 82 MB，EfficientNetV2-S，12 类）已随仓库提交**：克隆后即可直接推理（`from backend.predict import predict`）。
+- 其余权重（`models/pool_mobilenet_v2.pt` 约 9 MB 等）不随仓库提交；可用上面的训练命令复现（`python train/run_pool_experiment.py train`，RTX 5070 约 2.5 小时跑完两个模型）。
 
 ## 数据来源与许可
 
-- **数据集**：Waste Garbage Management Dataset（Garbage Classification Dataset），作者 Suman Kunwar（D.Waste.app）；Hugging Face: <https://huggingface.co/datasets/steveharianto/waste-garbage-management-dataset>；许可 **MIT**；同一数据集亦见阿里云天池 <https://tianchi.aliyun.com/dataset/200418>。参考论文：*Managing Household Waste Through Transfer Learning*。
-- **预训练权重**：torchvision 提供的 ImageNet 权重（MobileNetV2 / ResNet18，BSD-3-Clause）。
-- **框架**：PyTorch 2.11（BSD-3-Clause）、torchvision 0.26（BSD-3-Clause）、scikit-learn（BSD-3-Clause）。
+- **Waste Garbage Management Dataset**（主数据）：Suman Kunwar（D.Waste.app）；Hugging Face <https://huggingface.co/datasets/steveharianto/waste-garbage-management-dataset>；MIT；亦见阿里云天池 <https://tianchi.aliyun.com/dataset/200418>。参考论文：*Managing Household Waste Through Transfer Learning*。
+- **RealWaste**：UCI Machine Learning Repository（id 908），CC BY 4.0。
+- **dmedhi/garbage-image-classification-detection**：Hugging Face，CC BY 4.0（Roboflow garbage-classifier-oehkt）。
+- **indu22/Waste_classification**、**Qween0fPandora/Garbage_Classification_Original_Dataset**：Hugging Face 公开数据集（页面未标注 license）。
+- **TrashNet**：Gary Thung & Mindy Yang，<https://github.com/garythung/trashnet>，MIT。
+- **预训练权重**：torchvision ImageNet 权重（BSD-3-Clause）；**框架**：PyTorch 2.11、torchvision 0.26、scikit-learn（BSD-3-Clause）。
 
 ## 成员分工与贡献比例
 

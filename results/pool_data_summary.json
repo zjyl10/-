@@ -1,0 +1,80 @@
+{
+  "total_collected": 42629,
+  "after_md5": 28449,
+  "after_near": 23056,
+  "dropped_md5": {
+    "dmedhi:md5": 411,
+    "indu22:md5": 861,
+    "trashnet:md5": 2526,
+    "qween:md5": 10382
+  },
+  "dropped_near": {
+    "wgmd:near": 2568,
+    "realwaste:near": 148,
+    "dmedhi:near": 2528,
+    "indu22:near": 26,
+    "trashnet:near": 1,
+    "qween:near": 122
+  },
+  "split_sizes": {
+    "train": 18670,
+    "val": 2079,
+    "holdout": 2307
+  },
+  "holdout_by_source": {
+    "dmedhi": 55,
+    "indu22": 12,
+    "qween": 60,
+    "realwaste": 461,
+    "wgmd": 1719
+  },
+  "holdout_by_label": {
+    "battery": 99,
+    "biological": 141,
+    "cardboard": 189,
+    "clothes": 508,
+    "glass": 297,
+    "metal": 177,
+    "paper": 220,
+    "plastic": 248,
+    "shoes": 202,
+    "textile": 31,
+    "trash": 152,
+    "vegetation": 43
+  },
+  "train_by_label": {
+    "battery": 790,
+    "biological": 1136,
+    "cardboard": 1526,
+    "clothes": 4118,
+    "glass": 2408,
+    "metal": 1438,
+    "paper": 1777,
+    "plastic": 2014,
+    "shoes": 1639,
+    "textile": 247,
+    "trash": 1226,
+    "vegetation": 351
+  },
+  "train_by_source": {
+    "dmedhi": 448,
+    "indu22": 90,
+    "qween": 479,
+    "realwaste": 3727,
+    "wgmd": 13926
+  },
+  "val_by_label": {
+    "battery": 88,
+    "biological": 127,
+    "cardboard": 169,
+    "clothes": 458,
+    "glass": 269,
+    "metal": 160,
+    "paper": 198,
+    "plastic": 224,
+    "shoes": 183,
+    "textile": 28,
+    "trash": 136,
+    "vegetation": 39
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "extra_kept": {
+    "battery": 7,
+    "biological": 855,
+    "cardboard": 714,
+    "clothes": 310,
+    "glass": 903,
+    "metal": 1123,
+    "paper": 966,
+    "plastic": 1272,
+    "shoes": 8,
+    "trash": 784
+  },
+  "extra_total_kept": 6942,
+  "sources_kept": {
+    "dmedhi": 2143,
+    "indu22": 131,
+    "realwaste": 4667,
+    "trashnet": 1
+  },
+  "stats": {
+    "dmedhi:drop_md5": 281,
+    "dmedhi:drop_near": 1067,
+    "dmedhi:kept": 2143,
+    "indu22:drop_md5": 861,
+    "indu22:drop_near": 8,
+    "indu22:kept": 131,
+    "realwaste:drop_near": 85,
+    "realwaste:kept": 4667,
+    "trashnet:drop_md5": 2526,
+    "trashnet:kept": 1
+  },
+  "wgmd_train": {
+    "battery": 661,
+    "biological": 698,
+    "cardboard": 1278,
+    "clothes": 3729,
+    "glass": 2143,
+    "metal": 714,
+    "paper": 1176,
+    "plastic": 1389,
+    "shoes": 1384,
+    "trash": 663
+  },
+  "wide_train_total": 20777
+}
