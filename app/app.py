@@ -148,7 +148,8 @@ with left:
 if run and preview is not None:
     with st.spinner("正在分析图片…"):
         try:
-            _warmup_model()\n            st.session_state["prediction_result"] = predict(preview)
+            _warmup_model()
+            st.session_state["prediction_result"] = predict(preview)
             st.session_state["prediction_error"] = None
         except Exception as exc:
             st.session_state["prediction_result"] = None
